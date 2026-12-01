@@ -1,0 +1,138 @@
+/* ===== Catálogo de durômetros — KRAS ===== */
+
+.cat { padding: 44px 0 80px; background: #fff; }
+
+.breadcrumb {
+  width: min(1080px, 92%); margin: 0 auto 26px;
+  font-size: 11px; font-weight: 700; letter-spacing: .9px;
+  text-transform: uppercase; color: #93a0ae;
+}
+.breadcrumb a { color: #93a0ae; text-decoration: none; transition: color .2s; }
+.breadcrumb a:hover { color: #174E8A; }
+.breadcrumb span { margin: 0 7px; color: #c3ccd6; }
+
+.cat-head { text-align: center; width: min(820px, 92%); margin: 0 auto 30px; }
+.cat-title {
+  font-size: clamp(26px, 3.6vw, 40px); font-weight: 800;
+  color: #174E8A; text-transform: uppercase; letter-spacing: -.5px;
+  margin: 0 0 14px;
+}
+.cat-line { width: 88px; height: 4px; border-radius: 3px; background: #295F93; margin: 0 auto 20px; }
+.cat-sub { color: #5b6472; font-size: 15.5px; line-height: 1.65; margin: 0; }
+
+.filters {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  width: min(1080px, 92%); margin: 0 auto 40px;
+}
+.filter-btn {
+  font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: .7px;
+  text-transform: uppercase; padding: 11px 18px; border-radius: 8px;
+  border: 1.5px solid #d3dae3; background: #fff; color: #1f2937;
+  cursor: pointer; text-decoration: none; transition: all .2s;
+}
+.filter-btn:hover { border-color: #295F93; color: #295F93; }
+.filter-btn.is-on { background: #174E8A; border-color: #174E8A; color: #fff; }
+
+.cards {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px; width: min(1080px, 92%); margin: 0 auto;
+}
+.cards--duo { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 740px; }
+
+/* ===== Card com giro ===== */
+.flip { perspective: 1400px; min-height: 470px; }
+.flip-inner {
+  position: relative; width: 100%; height: 100%; min-height: 470px;
+  transition: transform .75s cubic-bezier(.4, .15, .2, 1);
+  transform-style: preserve-3d;
+}
+.flip:hover .flip-inner,
+.flip:focus-within .flip-inner,
+.flip.is-flipped .flip-inner { transform: rotateY(180deg); }
+
+.face {
+  position: absolute; inset: 0; overflow: hidden;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: 16px; display: flex; flex-direction: column;
+}
+
+/* Frente */
+.face-front {
+  background: #fff; border: 1.5px solid #e3e8ee;
+  align-items: center; justify-content: center; text-align: center; padding: 34px 24px;
+}
+.face-front .ico {
+  width: 104px; height: 104px; border-radius: 50%;
+  background: #eaf1f8; display: grid; place-items: center; margin-bottom: 22px;
+}
+.face-front .ico svg { width: 52px; height: 52px; color: #174E8A; }
+.face-front h3 { font-size: 21px; font-weight: 800; color: #1f2937; margin: 0 0 8px; }
+.face-front .sub { font-size: 14px; font-weight: 700; color: #295F93; margin: 0; }
+.face-front .hint {
+  margin-top: 24px; font-size: 10.5px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: #b8c1cc;
+}
+
+/* Verso */
+.face-back {
+  background: linear-gradient(160deg, #174E8A 0%, #295F93 100%);
+  color: #fff; transform: rotateY(180deg); padding: 26px 22px;
+}
+.face-back h3 { font-size: 17px; font-weight: 800; color: #fff; margin: 0 0 3px; }
+.face-back .sub { font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,.72); margin: 0 0 15px; }
+
+.specs { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+.specs .row { display: flex; align-items: flex-start; gap: 9px; font-size: 12.6px; line-height: 1.4; color: rgba(255,255,255,.94); }
+.specs .row svg { width: 14px; height: 14px; flex: 0 0 14px; margin-top: 2px; color: #FFD500; }
+
+.diff-title {
+  font-size: 10.5px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase;
+  color: rgba(255,255,255,.68); padding-top: 13px;
+  border-top: 1px solid rgba(255,255,255,.22); margin-bottom: 9px;
+}
+.diff { display: flex; align-items: flex-start; gap: 8px; font-size: 12.2px; line-height: 1.4; color: #fff; margin-bottom: 6px; }
+.diff svg { width: 13px; height: 13px; flex: 0 0 13px; margin-top: 2px; color: #6ee7a8; }
+
+.btn-saiba {
+  margin-top: auto; display: block; text-align: center;
+  background: #fff; color: #174E8A; text-decoration: none;
+  font-size: 12px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
+  padding: 13px; border-radius: 8px; transition: background .2s, color .2s;
+}
+.btn-saiba:hover { background: #FFD500; color: #1f2937; }
+
+/* Faixa de contato */
+.cat-contact {
+  background: linear-gradient(135deg, #174E8A, #295F93);
+  padding: 54px 24px; text-align: center;
+}
+.cat-contact h2 { color: #fff; font-size: clamp(21px, 3vw, 29px); font-weight: 800; margin: 0 0 12px; }
+.cat-contact p { color: rgba(255,255,255,.86); font-size: 15px; max-width: 620px; margin: 0 auto 24px; }
+.cat-contact .acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.cat-contact a {
+  display: inline-block; padding: 14px 26px; border-radius: 9px; text-decoration: none;
+  font-weight: 800; font-size: 14px; transition: transform .2s, background .2s;
+}
+.cat-contact .principal { background: #FFD500; color: #1f2937; }
+.cat-contact .principal:hover { transform: translateY(-2px); }
+.cat-contact .secundario { border: 2px solid rgba(255,255,255,.65); color: #fff; }
+.cat-contact .secundario:hover { background: #fff; color: #174E8A; }
+
+/* Rodapé */
+.cat-footer { background: #14283e; padding: 32px 24px; text-align: center; }
+.cat-footer strong { display: block; color: #fff; font-size: 15px; letter-spacing: 1.5px; margin-bottom: 8px; }
+.cat-footer strong span { color: #FFD500; }
+.cat-footer p { color: rgba(255,255,255,.6); font-size: 12.5px; margin: 0 0 4px; }
+
+/* Responsivo */
+@media (max-width: 940px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards--duo { grid-template-columns: 1fr; max-width: 420px; }
+}
+@media (max-width: 640px) {
+  .cat { padding: 30px 0 56px; }
+  .cards { grid-template-columns: 1fr; width: min(420px, 92%); }
+  .flip, .flip-inner { min-height: 440px; }
+  .filter-btn { font-size: 11px; padding: 10px 13px; }
+  .breadcrumb { font-size: 10px; }
+}
